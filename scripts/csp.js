@@ -31,11 +31,11 @@ getHtmlFiles(OUT_DIR).forEach(filePath => {
   let html = fs.readFileSync(filePath, "utf8");
 
   // Match <script> tags
-  const scriptRegex = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
   const hashes = [];
+
   let match;
 
-  while ((match = scriptRegex.exec(html)) !== null) {
+  while ((match = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi.exec(html)) !== null) {
     const attributes = match[1];
     const content = match[2].trim();
 

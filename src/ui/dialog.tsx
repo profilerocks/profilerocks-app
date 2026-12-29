@@ -11,7 +11,7 @@ function handleDialogClose() {
 }
 
 export default function Dialog(): React.ReactNode {
-  const { dialogConfirmFunction, dialogContent, dialogOpen } = useSnapshot(globalState);
+  const { dialogConfirmFunction, dialogOpen } = useSnapshot(globalState);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -36,8 +36,7 @@ export default function Dialog(): React.ReactNode {
       ref={dialogRef}
     >
       <div className="rounded-t-xl border-2 border-be-0 border-zinc-700 bg-zinc-900 p-4 pbe-5 text-lg">
-        {/* @ts-ignore */}
-        {dialogContent}
+        {globalState.dialogContent ?? null}
       </div>
       <form method="dialog" className="flex *:flex-1 *:cursor-pointer *:p-2.5 first:rounded-bl-xl last:rounded-br-xl">
         {dialogConfirmFunction ? (

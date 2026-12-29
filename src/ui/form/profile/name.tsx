@@ -9,7 +9,6 @@ import IconPencil from "#src/icons/pencil.svg";
 import { showAlertErrorApp, showAlert } from "#src/lib/alert";
 import { updateProfileState } from "#src/lib/state/profile";
 import forbiddenProfileNames from "#src/lib/profile/forbidden";
-import { regexProfile } from "#src/lib/regex";
 import { requestProfileCreation, requestProfileNameIdUpdate } from "#src/lib/request";
 import globalState from "#src/lib/state";
 import Button from "#src/ui/button";
@@ -48,7 +47,7 @@ export default function FormProfileNameId({
   const dirty = deferredNameId ? deferredNameId !== defaultValue : false;
   const inputDisabled = disabled || submitting;
   const inputId = useId();
-  const nameIdFormatCorrect = dirty ? regexProfile.test(deferredNameId) : undefined;
+  const nameIdFormatCorrect = dirty ? new RegExp(profileAttributes.regex).test(deferredNameId) : undefined;
   const nameIdLengthCorrect = dirty && deferredNameId.length >= profileAttributes.minLength;
   const nameIdCorrect = nameIdFormatCorrect && nameIdLengthCorrect;
   const nameIdBlacklisted = nameIdCorrect && forbiddenProfileNames.has(deferredNameId);
@@ -58,8 +57,11 @@ export default function FormProfileNameId({
     if (!defaultValue && location.search) {
       const claim = new URLSearchParams(location.search).get("claim");
 
-      if (claim && regexProfile.test(claim) && !forbiddenProfileNames.has(claim)) {
-        setNameId(claim.substring(0, profileAttributes.maxLength));
+      if (claim && new RegExp(profileAttributes.regex).test(claim) && !forbiddenProfileNames.has(claim)) {
+        queueMicrotask(() => {
+          setNameId(claim.substring(0, profileAttributes.maxLength));
+        });
+
         location.hash = "#page";
       }
     }
@@ -233,24 +235,23 @@ export function FormProfileNameIdUpdate(): React.ReactNode {
     : currentProfile?.created_at && currentProfile.created_at * 86400000;
 
   useEffect(() => {
-    if (!nameIdUpdateAt) {
-      return;
+    if (nameIdUpdateAt) {
+      const remainingMs = profileAttributes.nameIdUpdateGapMs - Date.now() + nameIdUpdateAt;
+
+      const disable = remainingMs > 0;
+
+      queueMicrotask(() => {
+        setDisabled(disable);
+      });
+
+      if (disable) {
+        const timer = setTimeout(() => {
+          setDisabled(false);
+        }, remainingMs);
+
+        return () => clearTimeout(timer);
+      }
     }
-
-    const remainingMs = profileAttributes.nameIdUpdateGapMs - Date.now() + nameIdUpdateAt;
-
-    if (remainingMs <= 0) {
-      setDisabled(false);
-      return;
-    }
-
-    setDisabled(true);
-
-    const timer = setTimeout(() => {
-      setDisabled(false);
-    }, remainingMs);
-
-    return () => clearTimeout(timer);
   }, [nameIdUpdateAt]);
 
   if (!currentProfile) {

@@ -1,6 +1,5 @@
 import otpAttributes from "#shared/otp.json";
 import { fontCode } from "#src/lib/fonts";
-import { regexNotWordsGlobal } from "#src/lib/regex";
 
 export interface InputOtpProps extends Omit<
   React.ComponentPropsWithoutRef<"input">,
@@ -14,7 +13,7 @@ const placeholder = "*".repeat(otpAttributes.length);
 function otpOnBeforeInput(event: React.FormEvent<HTMLInputElement>): void {
   const data = (event.nativeEvent as InputEvent)?.data;
 
-  if (data && data.replaceAll(regexNotWordsGlobal, "") !== data) {
+  if (data && data.replaceAll(/\W/g, "") !== data) {
     event.preventDefault();
   }
 }
