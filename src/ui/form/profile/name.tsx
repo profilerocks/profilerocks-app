@@ -8,7 +8,7 @@ import IconArrowRight from "#src/icons/arrow/right.svg";
 import IconPencil from "#src/icons/pencil.svg";
 import { showAlertErrorApp, showAlert } from "#src/lib/alert";
 import { updateProfileState } from "#src/lib/state/profile";
-import forbiddenProfileNames from "#src/lib/profile/forbidden";
+import { isProfileNameIdForbidden, isProfileNameIdFormatValid } from "#src/lib/profile";
 import { requestProfileCreation, requestProfileNameIdUpdate } from "#src/lib/request";
 import globalState from "#src/lib/state";
 import Button from "#src/ui/button";
@@ -47,17 +47,17 @@ export default function FormProfileNameId({
   const dirty = deferredNameId ? deferredNameId !== defaultValue : false;
   const inputDisabled = disabled || submitting;
   const inputId = useId();
-  const nameIdFormatCorrect = dirty ? new RegExp(profileAttributes.regex).test(deferredNameId) : undefined;
+  const nameIdFormatCorrect = dirty ? isProfileNameIdFormatValid(deferredNameId) : undefined;
   const nameIdLengthCorrect = dirty && deferredNameId.length >= profileAttributes.minLength;
   const nameIdCorrect = nameIdFormatCorrect && nameIdLengthCorrect;
-  const nameIdBlacklisted = nameIdCorrect && forbiddenProfileNames.has(deferredNameId);
-  const nameIdValid = nameIdCorrect && !nameIdBlacklisted;
+  const nameIdForbidden = nameIdCorrect && isProfileNameIdForbidden(deferredNameId);
+  const nameIdValid = nameIdCorrect && !nameIdForbidden;
 
   useEffect(() => {
     if (!defaultValue && location.search) {
       const claim = new URLSearchParams(location.search).get("claim");
 
-      if (claim && new RegExp(profileAttributes.regex).test(claim) && !forbiddenProfileNames.has(claim)) {
+      if (claim && isProfileNameIdFormatValid(claim) && !isProfileNameIdForbidden(claim)) {
         queueMicrotask(() => {
           setNameId(claim.substring(0, profileAttributes.maxLength));
         });
@@ -167,7 +167,7 @@ export default function FormProfileNameId({
         <li className={nameIdLengthCorrect ? "text-green-400" : undefined}>
           Between {profileAttributes.minLength} & {profileAttributes.maxLength} characters
         </li>
-        <li className={nameIdBlacklisted ? "text-rose-400" : nameIdBlacklisted === false ? "text-green-400" : undefined}>
+        <li className={nameIdForbidden ? "text-rose-400" : nameIdForbidden === false ? "text-green-400" : undefined}>
           <span>
             It is not{" "}
             <LinkExternal href="/i/blacklist" target="_blank" rel="noopener noreferrer">

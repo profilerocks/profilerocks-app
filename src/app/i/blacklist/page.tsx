@@ -1,5 +1,5 @@
 import { PLATFORM_NAME } from "#src/lib/env";
-import forbiddenProfileNames from "#src/lib/profile/forbidden";
+import redirects from "#shared/redirects.json";
 
 export default function PageBlacklistedProfileNames() {
   return (
@@ -9,7 +9,7 @@ export default function PageBlacklistedProfileNames() {
         The following profile names are not allowed in <strong className="text-zinc-300">{PLATFORM_NAME}</strong>:
       </p>
       <ul className="my-5 ms-5 flex list-disc flex-col gap-2 text-zinc-300 marker:text-emerald-400">
-        {Array.from(forbiddenProfileNames).map(name => (
+        {Object.keys(redirects).map(name => (
           <li key={name}>{name}</li>
         ))}
       </ul>
