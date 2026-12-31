@@ -41,11 +41,6 @@ export default function ProfileCurrentPlan(): React.ReactNode {
               {new Date(currentProfile.premium.current_period_end * 1000).toDateString()}
             </p>
           )}
-          {(currentProfile.premium.subscription_status || !premiumActive) && (
-            <p>
-              <strong>Note:</strong> It might take a few minutes to change the status
-            </p>
-          )}
         </>
       ) : (
         <ButtonUpgradeProfilePremium />

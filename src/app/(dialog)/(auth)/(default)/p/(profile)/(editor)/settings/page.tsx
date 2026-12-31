@@ -14,6 +14,9 @@ export default function PageProfileSettings() {
       <h1 className="text-3xl">Profile Settings</h1>
       <div className="mbs-4">
         <ProfileCurrentPlan />
+        <p>
+          <strong>Note:</strong> It might take a few minutes to change the status
+        </p>
         <p className="mbs-4 text-sm text-zinc-400">
           If you think this is a mistake, please{" "}
           <LinkExternal href={HREF_CONTACT} target="_blank">
