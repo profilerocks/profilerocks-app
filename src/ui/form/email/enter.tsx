@@ -37,12 +37,11 @@ export default function FormUserEmailEnter(): React.ReactNode {
 
   useEffect(() => {
     if (!emailFormatValidity) {
+      otpStateRef.current = getOtpState(email) ?? null;
+      setEmailBlock(otpStateRef.current?.blocked ?? false);
+    } else {
       setEmailBlock(false);
-      return;
     }
-
-    otpStateRef.current = getOtpState(email) ?? null;
-    setEmailBlock(otpStateRef.current?.blocked ?? false);
   }, [email, emailFormatValidity]);
 
   useEffect(() => {

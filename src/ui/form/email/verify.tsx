@@ -70,7 +70,9 @@ function FormOtpContent({ submitting }: FormOtpContentProps): React.ReactNode {
       return;
     }
 
-    setInputBlockRemainingSeconds(remainingSeconds);
+    queueMicrotask(() => {
+      setInputBlockRemainingSeconds(remainingSeconds);
+    })
 
     const interval = setInterval(() => {
       setInputBlockRemainingSeconds(otpInputBlockCounter);
@@ -82,7 +84,9 @@ function FormOtpContent({ submitting }: FormOtpContentProps): React.ReactNode {
   }, [currentOtpStateReactive.inputBlock]);
 
   useEffect(() => {
-    setOtp("");
+    queueMicrotask(() => {
+      setOtp("");
+    })
   }, [currentOtpStateReactive.expires]);
 
   function setOtpOnChange(event: React.ChangeEvent<HTMLInputElement>): void {
@@ -210,7 +214,9 @@ function ResendText({ submitting, setSubmitting }: ResendTextProps): React.React
       return;
     }
 
-    setResendBlockRemainingSeconds(remainingSeconds);
+    queueMicrotask(() => {
+      setResendBlockRemainingSeconds(remainingSeconds);
+    });
 
     /**
      * `resendBlock` (unlike `inputBlock`) must not be deleted here, since it will be used to check if the user can resend the OTP.
@@ -220,7 +226,9 @@ function ResendText({ submitting, setSubmitting }: ResendTextProps): React.React
         if (prev > 1) {
           return prev - 1;
         }
+
         clearInterval(interval);
+
         return 0;
       });
     }, 1000);
@@ -311,7 +319,7 @@ function FormOtp({ afterVerification, requestOtpVerification }: FormOtpProps): R
       switch (res.status) {
         case 403: {
           currentOtpState.blocked = false;
-          currentOtpState.invalidOtpList ??= proxySet();
+          currentOtpState.invalidOtpList ??= proxySet<string>();
           currentOtpState.invalidOtpList.add(otp);
           const inputBlockCompressed = (await res.text())?.trim();
           if (inputBlockCompressed) {
