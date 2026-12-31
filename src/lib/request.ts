@@ -8,9 +8,6 @@ export interface ProfileDataInsertPayload {
   position?: number;
 }
 
-/**
- * @param props
- */
 async function handleRequest(...props: Parameters<typeof fetch>): Promise<Response | undefined> {
   try {
     const res = await fetch(...props);
@@ -26,16 +23,10 @@ async function handleRequest(...props: Parameters<typeof fetch>): Promise<Respon
   showAlertErrorServer();
 }
 
-/**
- * @param input
- */
 function getResourceAPI(input: string): string {
   return API + input;
 }
 
-/**
- * @param provider
- */
 export async function requestOauthDelete(provider: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/oauth/" + provider + "/delete"), {
     method: "POST",
@@ -43,10 +34,6 @@ export async function requestOauthDelete(provider: string): Promise<Response | u
   });
 }
 
-/**
- * @param provider
- * @param update
- */
 export async function requestOauthLink(provider: string, update = false): Promise<Response | undefined> {
   let path = "/s/oauth/" + provider;
 
@@ -60,9 +47,6 @@ export async function requestOauthLink(provider: string, update = false): Promis
   });
 }
 
-/**
- * @param email
- */
 export async function requestOtpEnterCreation(email: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/otp"), {
     method: "POST",
@@ -72,7 +56,6 @@ export async function requestOtpEnterCreation(email: string): Promise<Response |
 }
 
 /**
- * @param otp
  * @param email - Specify email for verification. If not set, the current email will be used.
  */
 export async function requestOtpEnterVerification(otp: string, email?: string): Promise<Response | undefined> {
@@ -100,9 +83,6 @@ export async function requestOtpResending(email?: string): Promise<Response | un
   });
 }
 
-/**
- * @param email
- */
 export async function requestOtpUpdateCreation(email: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/otp/update"), {
     method: "POST",
@@ -112,7 +92,6 @@ export async function requestOtpUpdateCreation(email: string): Promise<Response 
 }
 
 /**
- * @param otp
  * @param email - Specify email for verification. If not set, the current email will be used.
  */
 export async function requestOtpUpdateVerification(otp: string, email?: string): Promise<Response | undefined> {
@@ -136,9 +115,6 @@ export async function requestPolarSession(): Promise<Response | undefined> {
   });
 }
 
-/**
- * @param nameId
- */
 export async function requestProfileCreation(nameId: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/profile"), {
     method: "POST",
@@ -147,9 +123,6 @@ export async function requestProfileCreation(nameId: string): Promise<Response |
   });
 }
 
-/**
- * @param profilePublicId
- */
 export async function requestProfileData(profilePublicId: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/profile/" + profilePublicId), {
     method: "POST",
@@ -157,10 +130,6 @@ export async function requestProfileData(profilePublicId: string): Promise<Respo
   });
 }
 
-/**
- * @param profilePublicId
- * @param tag
- */
 export async function requestProfileDataDelete(profilePublicId: string, tag: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/profile/" + profilePublicId + "/delete/data/" + tag), {
     method: "POST",
@@ -168,11 +137,6 @@ export async function requestProfileDataDelete(profilePublicId: string, tag: str
   });
 }
 
-/**
- * @param profilePublicId
- * @param tag
- * @param embed
- */
 export async function requestProfileDataEmbedUpdate(profilePublicId: string, tag: string, embed: boolean): Promise<Response | undefined> {
   let href = getResourceAPI("/s/profile/" + profilePublicId + "/set/data/" + tag + "/embed");
 
@@ -186,10 +150,6 @@ export async function requestProfileDataEmbedUpdate(profilePublicId: string, tag
   });
 }
 
-/**
- * @param profilePublicId
- * @param data
- */
 export async function requestProfileDataInsert(profilePublicId: string, data: ProfileDataInsertPayload): Promise<Response | undefined> {
   let body: RequestInit["body"];
   let headers: RequestInit["headers"];
@@ -225,11 +185,6 @@ export async function requestProfileDataInsert(profilePublicId: string, data: Pr
   });
 }
 
-/**
- * @param profilePublicId
- * @param tag
- * @param position
- */
 export async function requestProfileDataPositionUpdate(
   profilePublicId: string,
   tag: string,
@@ -242,13 +197,6 @@ export async function requestProfileDataPositionUpdate(
   });
 }
 
-/**
- * @param profilePublicId
- * @param tag
- * @param content
- * @param embed
- * @param display
- */
 export async function requestProfileDataUpdate(
   profilePublicId: string,
   tag: string,
@@ -283,10 +231,6 @@ export async function requestProfileDataUpdate(
   });
 }
 
-/**
- * @param profilePublicId
- * @param newDisplayName
- */
 export async function requestProfileDisplayNameUpdate(profilePublicId: string, newDisplayName: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/profile/" + profilePublicId + "/display"), {
     method: "POST",
@@ -295,9 +239,6 @@ export async function requestProfileDisplayNameUpdate(profilePublicId: string, n
   });
 }
 
-/**
- * @param profilePublicId
- */
 export async function requestProfileMembershipDelete(profilePublicId: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/profile/" + profilePublicId + "/delete"), {
     method: "POST",
@@ -305,10 +246,6 @@ export async function requestProfileMembershipDelete(profilePublicId: string): P
   });
 }
 
-/**
- * @param profilePublicId
- * @param newMetaDescription
- */
 export async function requestProfileMetaDescriptionUpdate(
   profilePublicId: string,
   newMetaDescription: string
@@ -320,10 +257,6 @@ export async function requestProfileMetaDescriptionUpdate(
   });
 }
 
-/**
- * @param profilePublicId
- * @param newNameId
- */
 export async function requestProfileNameIdUpdate(profilePublicId: string, newNameId: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/profile/" + profilePublicId + "/name"), {
     method: "POST",
@@ -332,10 +265,6 @@ export async function requestProfileNameIdUpdate(profilePublicId: string, newNam
   });
 }
 
-/**
- * @param profilePublicId
- * @param forever
- */
 export async function requestProfilePremiumPlanUpgrade(profilePublicId: string, forever = false): Promise<Response | undefined> {
   let href = getResourceAPI("/s/profile/" + profilePublicId + "/plan/premium");
 
@@ -349,9 +278,6 @@ export async function requestProfilePremiumPlanUpgrade(profilePublicId: string, 
   });
 }
 
-/**
- * @param profilePublicId
- */
 export async function requestProfilePhotoDeletion(profilePublicId: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/profile/" + profilePublicId + "/delete/photo"), {
     method: "POST",
@@ -365,9 +291,6 @@ export async function requestProfilePhotoDeletion(profilePublicId: string): Prom
  * - application/x-www-form-urlencoded
  * - multipart/form-data
  * - text/plain
- *
- * @param profilePublicId
- * @param photo
  */
 export async function requestProfilePhotoUpload(profilePublicId: string, photo: Blob): Promise<Response | undefined> {
   const formData = new FormData();
@@ -380,10 +303,6 @@ export async function requestProfilePhotoUpload(profilePublicId: string, photo: 
   });
 }
 
-/**
- * @param profilePublicId
- * @param profileThemePublicId
- */
 export async function requestProfileThemeChange(profilePublicId: string, profileThemePublicId: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/profile/" + profilePublicId + "/theme/" + profileThemePublicId), {
     credentials: "include",
@@ -397,10 +316,6 @@ export async function requestProfileThemes(): Promise<Response | undefined> {
   });
 }
 
-/**
- * @param profilePublicId
- * @param newTitle
- */
 export async function requestProfileTitleUpdate(profilePublicId: string, newTitle: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/profile/" + profilePublicId + "/title"), {
     method: "POST",
@@ -409,10 +324,6 @@ export async function requestProfileTitleUpdate(profilePublicId: string, newTitl
   });
 }
 
-/**
- * @param profilePublicId
- * @param visibility
- */
 export async function requestProfileVisibilityUpdate(profilePublicId: string, visibility: boolean): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/profile/" + profilePublicId + "/visibility?set=") + (visibility ? "1" : "0"), {
     method: "POST",
@@ -420,10 +331,6 @@ export async function requestProfileVisibilityUpdate(profilePublicId: string, vi
   });
 }
 
-/**
- * @param profilePublicId
- * @param watermark
- */
 export async function requestProfileWatermarkToggle(profilePublicId: string, watermark: boolean): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/profile/" + profilePublicId + "/watermark?set=") + (watermark ? "1" : "0"), {
     method: "POST",
@@ -431,9 +338,6 @@ export async function requestProfileWatermarkToggle(profilePublicId: string, wat
   });
 }
 
-/**
- * @param controller
- */
 export async function requestUser(controller?: AbortController): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/user"), {
     method: "POST",
@@ -456,9 +360,6 @@ export async function requestUserDeletion(): Promise<Response | undefined> {
   });
 }
 
-/**
- * @param newDisplayName
- */
 export async function requestUserDisplayNameUpdate(newDisplayName: string): Promise<Response | undefined> {
   return await handleRequest(getResourceAPI("/s/user/display"), {
     method: "POST",
