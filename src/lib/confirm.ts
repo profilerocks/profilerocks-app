@@ -3,10 +3,6 @@ import { requestUserLogout, requestUserAllSessionsLogout } from "#src/lib/reques
 import type { GlobalState } from "#src/lib/state";
 import { deleteUserState } from "#src/lib/state/user";
 
-/**
- * @param message
- * @param confirmFunction
- */
 export function showConfirm(message: string, confirmFunction: Exclude<GlobalState["dialogConfirmFunction"], undefined>): void {
   confirmFunction(window.confirm(message));
 }
