@@ -159,7 +159,7 @@ interface ButtonDeleteEntryProps {
 }
 
 function ButtonDeleteEntry({ loading, pending, setLoading, tag }: ButtonDeleteEntryProps): React.ReactNode {
-  async function deleteDataEntryOnClick(event: React.MouseEvent<HTMLButtonElement>) {
+  async function deleteDataEntryOnClick() {
     if (loading || !confirm("Are you sure you want to delete this data?")) {
       return;
     }
@@ -226,7 +226,7 @@ function LinkEntry({ handleRef, initialDisplay = "", initialEmbed = false, initi
         block: "start"
       });
     }
-  }, []);
+  }, [initialUrl]);
 
   const normalizedDisplay = normalizeDisplayName(deferredDisplay);
   const urlValid = URL.canParse(urlString);
@@ -483,7 +483,7 @@ function TextEditorWrapper({ entry, handleRef }: ProfileDataEntryContentProps): 
   const [value, setValue] = useState(entry.content ?? "");
   const trimmedValue = value.trim();
 
-  async function saveOnClick(event: React.MouseEvent<HTMLButtonElement>) {
+  async function saveOnClick() {
     if (loading || !trimmedValue) {
       return;
     }
