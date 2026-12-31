@@ -7,7 +7,6 @@ import normalizeEmail from "validator/es/lib/normalizeEmail";
 import { showAlertErrorApp, showAlert } from "#src/lib/alert";
 import globalState from "#src/lib/state";
 import { getCurrentOtpState, getOtpState, switchOtpState, type OtpState } from "#src/lib/state/otp";
-import { getSecondsFromBase36 } from "#src/lib/time";
 import IconArrowRight from "#src/icons/arrow/right.svg";
 import IconBlock from "#src/icons/block.svg";
 import IconEmail from "#src/icons/email.svg";
@@ -117,7 +116,7 @@ export default function FormUserEmail({ children, hrefBack }: FormUserEmailProps
     if (text.endsWith("!")) {
       otpStateRef.current = {
         email: normalizedEmail,
-        expires: getSecondsFromBase36(text.substring(0, text.length - 1)),
+        expires: parseInt(text.substring(0, text.length - 1), 36),
         blocked: true
       };
       setEmailBlock(true);
@@ -127,8 +126,8 @@ export default function FormUserEmail({ children, hrefBack }: FormUserEmailProps
 
       otpStateRef.current = {
         email: normalizedEmail,
-        expires: getSecondsFromBase36(expiresSecondsBase36),
-        resendBlock: getSecondsFromBase36(resendBlockSecondsBase36)
+        expires: parseInt(expiresSecondsBase36, 36),
+        resendBlock: parseInt(resendBlockSecondsBase36, 36)
       };
 
       router.push(pathname + "/verify");

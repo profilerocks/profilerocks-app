@@ -5,11 +5,10 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { useSnapshot } from "valtio";
 import { proxySet } from "valtio/utils";
 import { showAlertErrorApp, showAlert } from "#src/lib/alert";
-import { decompressNumber } from "#src/lib/compression/number";
+import { decompressNumber } from "#src/lib/codec";
 import { requestOtpResending } from "#src/lib/request";
 import globalState from "#src/lib/state";
 import { clearOldOtpStates, clearOtpStateList, getCurrentOtpState } from "#src/lib/state/otp";
-import { getSecondsFromBase36 } from "#src/lib/time";
 import IconTick from "#src/icons/tick.svg";
 import IconUserVerify from "#src/icons/user/verify.svg";
 import otpAttributes from "#shared/otp.json";
@@ -151,7 +150,7 @@ function ResendButton({ submitting, setSubmitting }: ResendButtonProps): React.R
       return;
     }
 
-    currentOtpState.expires = getSecondsFromBase36(await res.text());
+    currentOtpState.expires = parseInt(await res.text(), 36);
 
     currentOtpState.invalidOtpList = undefined;
     globalState.otpSwitchPending = undefined;

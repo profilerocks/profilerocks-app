@@ -9,7 +9,6 @@ import { HREF_PRIVACY, HREF_TERMS } from "#src/lib/env";
 import { requestOtpEnterCreation } from "#src/lib/request";
 import globalState from "#src/lib/state";
 import { getCurrentOtpState, getOtpState, switchOtpState, type OtpState } from "#src/lib/state/otp";
-import { getSecondsFromBase36 } from "#src/lib/time";
 import IconEmail from "#src/icons/email.svg";
 import IconAgreement from "#src/icons/agreement.svg";
 import IconArrowRight from "#src/icons/arrow/right.svg";
@@ -115,7 +114,7 @@ export default function FormUserEmailEnter(): React.ReactNode {
     if (text.endsWith("!")) {
       otpStateRef.current = {
         email: normalizedEmail,
-        expires: getSecondsFromBase36(text.substring(0, text.length - 1)),
+        expires: parseInt(text.substring(0, text.length - 1), 36),
         blocked: true
       };
 
@@ -126,8 +125,8 @@ export default function FormUserEmailEnter(): React.ReactNode {
 
       otpStateRef.current = {
         email: normalizedEmail,
-        expires: getSecondsFromBase36(expiresSecondsBase36),
-        resendBlock: getSecondsFromBase36(resendBlockSecondsBase36)
+        expires: parseInt(expiresSecondsBase36, 36),
+        resendBlock: parseInt(resendBlockSecondsBase36, 36)
       };
 
       router.push(pathname + "/verify");
