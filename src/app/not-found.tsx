@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import redirects from "#shared/redirects.json";
 import IconRobotConfused from "#src/icons/robot/confused.svg";
 import { HREF_PROFILE } from "#src/lib/env";
 import { isProfileNameIdValid } from "#src/lib/profile";
