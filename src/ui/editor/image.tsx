@@ -21,20 +21,16 @@ export default function ImageEditor({ callbackBlob, src, ...restProps }: Cropper
 
   const copperRef = useRef<CropperRef>(null);
 
-  function cleanPhoto() {
-    // @ts-expect-error
-    URL.revokeObjectURL(src);
-  }
-
   function onCrop() {
     if (callbackBlob) {
-      copperRef.current?.getCanvas()?.toBlob(callbackBlob, "image/webp", 0.9);
+      copperRef.current?.getCanvas()?.toBlob(callbackBlob, "image/webp");
     }
   }
 
   function onKeyDown(event: React.KeyboardEvent<HTMLDialogElement>) {
     if (event.code === "Enter") {
       const el = event.currentTarget;
+
       if (el.open) {
         event.currentTarget.close();
         event.preventDefault();
@@ -47,7 +43,10 @@ export default function ImageEditor({ callbackBlob, src, ...restProps }: Cropper
   useEffect(() => {
     if (src) {
       dialogRef.current?.showModal();
-      return cleanPhoto;
+
+      return () => {
+        URL.revokeObjectURL(src);
+      };
     }
   }, [src]);
 
