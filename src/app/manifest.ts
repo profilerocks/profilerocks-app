@@ -50,7 +50,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#000"
   };
 
-  if (metadata?.keywords) {
+  if (metadata.keywords) {
     manifest.categories = Array.isArray(metadata.keywords) ? metadata.keywords : [metadata.keywords];
   }
 
