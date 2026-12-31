@@ -1,13 +1,11 @@
 "use client";
 
 import { useSnapshot } from "valtio";
-import { useProfileActivePremium } from "#src/lib/hooks/state";
 import globalState from "#src/lib/state";
 import ButtonUpgradeProfilePremium from "#src/ui/button/premium/profile";
 import LinkExternal from "#src/ui/link/external";
 
 export default function ProfileCurrentPlan(): React.ReactNode {
-  const premiumActive = useProfileActivePremium();
   const { currentProfile } = useSnapshot(globalState);
 
   if (!currentProfile) {
